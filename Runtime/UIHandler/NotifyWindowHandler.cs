@@ -1,15 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using AdsAppView.Utility;
 using UnityEngine;
+using AdsAppView.Utility;
 using UnityEngine.Scripting;
+using System.Collections.Generic;
 
 namespace Agava.Wink
 {
     [Serializable, Preserve]
     internal class NotifyWindowHandler : IWebViewLoader
     {
+        [Header("AB Tests")]
+        [SerializeField] private bool _tuchaABTest = false;
         [Header("UI Windows")]
         [SerializeField] private AppUpdatePresenter _appUpdatePresenter;
         [SerializeField] private SignInWindowPresenter _signInWindow;
@@ -72,6 +74,9 @@ namespace Agava.Wink
             _webViewPresenter.Construct(this, OpenHelloAfterCloseWebView, ConfirmPurchaseSubscriptionOnWebView);
             coroutine.StartCoroutine(_rewardContinueWindowPresenter.Construct(_demoTimer, storeName.ToString(), appMetricaInfo, _rewardSettings));
             _enterCodeWindow.Construct(smsRetrieverManager);
+
+            _signInWindow.EnableTucha(_tuchaABTest);
+            _enterCodeWindow.EnableTucha(_tuchaABTest);
 
             _subscriptionCheckWindow.LoadingStarted += OnLoadingStarted;
             _subscriptionCheckWindow.LoadingCompleted += OnLoadingCompleted;
